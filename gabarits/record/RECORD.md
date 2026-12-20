@@ -30,7 +30,7 @@ vérité connue | banc matériel>`**
 | Matériel | `<processeur, mémoire, système ; ou banc d'essai décrit>` |
 | Graine | `<graine aléatoire, ou « sans objet » et pourquoi>` |
 | Date de la mesure | `<AAAA-MM-JJ>` |
-| Empreinte du commit du dépôt produit | `<empreinte complète>` |
+| Empreinte du commit LTS_BUILDING_MVP | `<empreinte complète>` |
 | Commande qui reproduit le chiffre | voir ci-dessous |
 
 ```
@@ -39,6 +39,8 @@ vérité connue | banc matériel>`**
 
 ## Limites
 
+- LTS_BUILDING_MVP est un dépôt privé : l'empreinte de son commit sert à la
+  traçabilité interne. C'est le kit qui permet à un tiers de recalculer.
 - `<ce que la mesure ne dit pas>`
 - `<biais connus du jeu de données ou du banc>`
 - `<écart attendu entre ce banc ou cette simulation et un bâtiment réel>`

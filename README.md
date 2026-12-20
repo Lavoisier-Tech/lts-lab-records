@@ -20,7 +20,9 @@ Chaque record porte :
 - le jeu de données utilisé, avec sa version et sa licence ;
 - le matériel, la graine aléatoire et la date de la mesure ;
 - la commande qui reproduit le chiffre ;
-- l'empreinte du commit du logiciel mesuré ;
+- l'empreinte du commit de LTS_BUILDING_MVP, le dépôt privé du logiciel
+  mesuré : elle sert à la traçabilité interne, et c'est le kit qui permet au
+  tiers de recalculer ;
 - les limites de la mesure ;
 - la mention « banc d'essai » ou « simulation » ;
 - un kit de recalcul : les sorties de KARA, la vérité terrain et le script de
@@ -89,7 +91,9 @@ Each record states:
 - the dataset used, with its version and licence;
 - the hardware, the random seed and the date of measurement;
 - the command that reproduces the figure;
-- the commit hash of the measured software;
+- the commit hash of LTS_BUILDING_MVP, the private repository of the
+  measured software: it serves internal traceability, and the kit is what
+  lets a third party recompute;
 - the limits of the measurement;
 - the label "test bench" or "simulation";
 - a recomputation kit: KARA outputs, ground truth and the scoring script;

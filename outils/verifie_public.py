@@ -6,7 +6,7 @@ Usage :
 Sans chemin, lit tous les fichiers suivis par git (ou, hors git, tous les fichiers du dossier).
 
 Règles intégrées, sans aucun nom propre :
-    - adresse électronique ;
+    - adresse électronique (sauf l'adresse « noreply » de la forge) ;
     - montant (chiffre accolé à un symbole ou à un nom de monnaie) ;
     - secret (bloc de clé privée, préfixes de jetons connus, affectation d'un mot de passe ou d'une clé) ;
     - tiret long (U+2014) ;
@@ -31,7 +31,10 @@ import sys
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 REGLES = {
-    "adresse électronique": re.compile(r"[A-Za-z0-9._%+-]+[@\uFF20][A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+"),
+    # Seule exception : l'adresse « noreply » de la forge, qui ne reçoit aucun courrier.
+    "adresse électronique": re.compile(
+        r"[A-Za-z0-9._%+-]+[@\uFF20](?!users\.noreply\.github\.com(?![\w.-]))[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+"
+    ),
     "montant": re.compile(
         r"\d[\d\s.,]*\s?(?:[€£¥]|\bk€|\bM€|\b(?:EUR|USD|GBP|CHF|euros?|dollars?|centimes?)\b)"
         r"|[€£¥$]\s?\d",

@@ -38,7 +38,7 @@ vérité connue | banc matériel>`**
 |---|---|
 | Matériel | `<matériel ou banc d'essai>` |
 | Graine | `<graine, ou règle de choix des graines>` |
-| Empreinte du commit du dépôt produit | `<empreinte, fixée avant la mesure>` |
+| Empreinte du commit LTS_BUILDING_MVP | `<empreinte, fixée avant la mesure>` |
 | Commande | `<commande exacte>` |
 | Nombre de répétitions | `<règle>` |
 
@@ -52,6 +52,8 @@ vérité connue | banc matériel>`**
 
 ## Limites connues à l'avance
 
+- LTS_BUILDING_MVP est un dépôt privé : l'empreinte de son commit sert à la
+  traçabilité interne. C'est le kit qui permet à un tiers de recalculer.
 - `<ce que ce protocole ne permettra pas de dire>`
 - `<écart attendu entre ce banc ou cette simulation et un bâtiment réel>`
 
