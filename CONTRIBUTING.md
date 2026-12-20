@@ -1,20 +1,38 @@
-# Proposer un record
+# Proposer un record ou un jalon
 
 1. Écrire d'abord le protocole, à partir de `gabarits/protocole.md`, avant toute
    mesure.
-2. Mesurer, puis copier `gabarits/record/` dans `records/LR-AAAA-NN/` et
-   remplir tous les champs. Aucun champ ne reste vide : un champ sans objet
-   porte « sans objet » et la raison.
-3. Ajouter la ligne au `REGISTRE.md` avec le statut « mesuré ». Aucun chiffre
+2. Mesurer sur un banc admis : bâtiment simulé du Digital Test Campus, jeu de
+   données public à vérité connue, ou banc matériel.
+3. Copier `gabarits/record/` dans `records/LR-AAAA-NN/` (ou `gabarits/jalon/`
+   dans `jalons/J-AAAA-NN/` pour un jalon sans valeur chiffrée) et remplir tous
+   les champs. Aucun champ ne reste vide : un champ sans objet porte « sans
+   objet » et la raison.
+4. Ajouter la ligne au `REGISTRE.md` avec le statut « mesuré ». Aucun chiffre
    n'entre au registre avant d'avoir été mesuré.
-4. Lancer `python outils/verifie_public.py` : il doit sortir propre.
+5. Lancer `python outils/verifie_public.py` : il doit sortir propre.
 
-**Le statut « publiable » n'est donné qu'après que l'équipe d'assurance qualité
-a refait le record de son côté et signé dans son dossier**
-(`records/LR-AAAA-NN/SIGNATURE_QA.md`). Personne d'autre ne le donne.
+## Seconde exécution et statut « publiable »
+
+L'assurance qualité refait le record de son côté, avec un autre auteur que
+celui de la mesure. Si elle retrouve la même valeur, le statut passe à
+« vérifié ».
+
+**Le statut « publiable » n'est donné qu'après que l'assurance qualité a refait
+le record et signé dans son dossier** (`SIGNATURE_QA.md`). Aucune signature,
+aucun statut « publiable ».
+
+## Record raté
+
+Un record raté ne se publie pas : il se corrige. Si la seconde exécution ne
+retrouve pas la valeur, ou si un défaut apparaît après coup, on corrige le
+protocole, la mesure ou le kit, puis on refait la seconde exécution. Une ligne
+déjà « publiable » qui ne tient plus passe à « retiré », avec la raison dans
+son dossier ; elle n'est jamais effacée.
+
+## Règles du dépôt public
 
 Un record ne décrit jamais un résultat sur un bâtiment réel.
 
-Ce dépôt est public : jamais de code produit, de secret, de donnée client,
-d'adresse électronique, de montant, ni de nom de fournisseur. KARA est le seul
-nom d'IA employé.
+Jamais de code produit, de secret, de donnée client, d'adresse électronique,
+de montant, ni de nom de fournisseur. KARA est le seul nom d'IA employé.

@@ -7,6 +7,8 @@
 | Champ | Contenu |
 |---|---|
 | Record | `LR-AAAA-NN` |
+| Auteur de la reprise | `<session d'assurance qualité>` |
+| Auteur distinct de celui de la mesure | `<oui>` |
 | Date de la reprise | `<AAAA-MM-JJ>` |
 | Matériel de la reprise | `<matériel>` |
 | Commande lancée | `<commande>` |

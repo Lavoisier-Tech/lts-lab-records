@@ -7,6 +7,9 @@
 **Nature : `<banc d'essai | simulation>`**. Ce record n'est pas un résultat
 sur un bâtiment réel.
 
+**Banc : `<bâtiment simulé du Digital Test Campus | jeu de données public à
+vérité connue | banc matériel>`**
+
 ## Énoncé
 
 | Champ | Contenu |
@@ -52,13 +55,29 @@ mesuré :
 | Script de score | `kit/score.py` |
 | Commande de recalcul | `python kit/score.py kit/sorties_kara kit/verite_terrain` |
 
+## Seconde exécution indépendante
+
+Faite par l'assurance qualité, avec un autre auteur que celui de la mesure,
+à partir de ce seul dossier. Détail et signature dans `SIGNATURE_QA.md`.
+
+| Champ | Contenu |
+|---|---|
+| Auteur de la mesure | `<session ou équipe>` |
+| Auteur de la seconde exécution | `<session d'assurance qualité, distincte de l'auteur de la mesure>` |
+| Date de la seconde exécution | `<AAAA-MM-JJ>` |
+| Valeur retrouvée | `<valeur>` |
+| Même valeur, dans la tolérance du protocole | `<oui | non>` |
+
+Si la valeur n'est pas retrouvée, le record ne se publie pas : il se corrige,
+puis repasse par une nouvelle seconde exécution.
+
 ## Statut
 
 | Statut | Date | Par | Preuve |
 |---|---|---|---|
-| mesuré | `<AAAA-MM-JJ>` | `<session ou équipe>` | ce dossier |
-| vérifié | `<AAAA-MM-JJ>` | assurance qualité | `SIGNATURE_QA.md` |
-| publiable | `<AAAA-MM-JJ>` | assurance qualité | `SIGNATURE_QA.md` signé |
+| mesuré | `<AAAA-MM-JJ>` | `<auteur de la mesure>` | ce dossier |
+| vérifié | `<AAAA-MM-JJ>` | assurance qualité | seconde exécution ci-dessus |
+| publiable | `<AAAA-MM-JJ>` | LTS Lab Records | `SIGNATURE_QA.md` signé |
 
 ## Historique
 

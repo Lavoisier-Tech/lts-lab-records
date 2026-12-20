@@ -7,6 +7,11 @@
 **Nature : `<banc d'essai | simulation>`**. Ce protocole ne décrit pas une
 mesure sur un bâtiment réel.
 
+**Banc : `<bâtiment simulé du Digital Test Campus | jeu de données public à
+vérité connue | banc matériel>`**
+
+**Produit : `<record LR (avec valeur) | jalon vérifié J (sans valeur)>`**
+
 ## Énoncé visé
 
 | Champ | Contenu |
@@ -50,7 +55,9 @@ mesure sur un bâtiment réel.
 - `<ce que ce protocole ne permettra pas de dire>`
 - `<écart attendu entre ce banc ou cette simulation et un bâtiment réel>`
 
-## Reprise par l'assurance qualité
+## Seconde exécution indépendante
+
+Faite par l'assurance qualité, avec un autre auteur que celui de la mesure.
 
 | Champ | Contenu |
 |---|---|

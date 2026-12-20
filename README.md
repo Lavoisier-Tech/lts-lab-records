@@ -10,6 +10,9 @@ Ce dépôt publie les **records de laboratoire** de LTS : des mesures faites sur
 un **banc d'essai** ou en **simulation**, avec tout ce qu'il faut pour qu'un
 tiers refasse le calcul lui-même.
 
+Bancs admis : bâtiments simulés du Digital Test Campus, jeux de données publics
+à vérité connue, banc matériel.
+
 Chaque record porte :
 
 - un énoncé, une valeur et son unité ;
@@ -21,7 +24,12 @@ Chaque record porte :
 - les limites de la mesure ;
 - la mention « banc d'essai » ou « simulation » ;
 - un kit de recalcul : les sorties de KARA, la vérité terrain et le script de
-  score.
+  score ;
+- une seconde exécution indépendante, par l'assurance qualité et un autre
+  auteur, qui retrouve la même valeur.
+
+Un **jalon vérifié** suit les mêmes règles sans valeur chiffrée : il atteste
+qu'une chose a été faite et prouvée au banc.
 
 Le fichier [`REGISTRE.md`](REGISTRE.md) liste les records (`LR-AAAA-NN`) et les
 jalons vérifiés (`J-AAAA-NN`), une ligne chacun. Chaque ligne renvoie au
@@ -38,21 +46,23 @@ dossier complet du record.
 - Pas un chiffre publié sur parole : un record ne devient « publiable » qu'après
   qu'une équipe d'assurance qualité indépendante l'a refait de son côté et a
   signé dans son dossier.
+- Pas un échec maquillé : un record raté ne se publie pas, il se corrige.
 
 ### Statuts
 
 | Statut | Sens |
 |---|---|
 | mesuré | La mesure a été faite et son dossier est complet. |
-| vérifié | L'équipe d'assurance qualité a refait la mesure et obtenu le même résultat. |
-| publiable | L'équipe d'assurance qualité a signé dans le dossier ; le record peut être cité. |
+| vérifié | L'assurance qualité a refait la mesure, avec un autre auteur, et retrouvé la même valeur. |
+| publiable | L'assurance qualité a signé dans le dossier ; le record peut être cité. |
 | retiré | Le record n'est plus valable ; la raison est écrite dans son dossier. |
 
 ### Organisation du dépôt
 
 ```
 REGISTRE.md                     le registre, une ligne par record ou jalon
-gabarits/record/                gabarit d'un dossier de record
+gabarits/record/                gabarit d'un dossier de record (LR)
+gabarits/jalon/                 gabarit d'un dossier de jalon vérifié (J)
 gabarits/protocole.md           gabarit d'un protocole de mesure
 outils/verifie_public.py        contrôle avant toute publication
 ```
@@ -69,6 +79,9 @@ This repository publishes LTS **lab records**: measurements taken on a
 **test bench** or in **simulation**, with everything a third party needs to
 recompute the figure on their own.
 
+Accepted benches: simulated buildings of the Digital Test Campus, public
+datasets with known ground truth, hardware bench.
+
 Each record states:
 
 - a claim, a value and its unit;
@@ -79,7 +92,12 @@ Each record states:
 - the commit hash of the measured software;
 - the limits of the measurement;
 - the label "test bench" or "simulation";
-- a recomputation kit: KARA outputs, ground truth and the scoring script.
+- a recomputation kit: KARA outputs, ground truth and the scoring script;
+- an independent second run, by quality assurance and a different author,
+  that finds the same value.
+
+A **verified milestone** follows the same rules without a numeric value: it
+attests that something was done and proven on the bench.
 
 [`REGISTRE.md`](REGISTRE.md) lists records (`LR-YYYY-NN`) and verified
 milestones (`J-YYYY-NN`), one line each. Every line links to the full record
@@ -96,13 +114,14 @@ folder.
 - Not a figure published on trust: a record becomes "publishable" only after
   an independent quality assurance team has redone it on its side and signed
   in its folder.
+- Not a failure dressed up: a failed record is not published, it is fixed.
 
 ### Statuses
 
 | Status (FR) | Meaning |
 |---|---|
 | mesuré | Measured; the record folder is complete. |
-| vérifié | Quality assurance redid the measurement and got the same result. |
+| vérifié | Quality assurance, with a different author, redid the measurement and found the same value. |
 | publiable | Quality assurance signed in the folder; the record may be cited. |
 | retiré | Withdrawn; the reason is written in its folder. |
 
