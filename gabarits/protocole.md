@@ -1,0 +1,63 @@
+# P-AAAA-NN : <titre du protocole>
+
+> Gabarit. Copier dans `protocoles/P-AAAA-NN.md` et remplir **avant** toute
+> mesure. Le protocole fixe à l'avance ce qui sera mesuré et comment ; il ne
+> contient aucune valeur attendue. Aucun champ ne reste vide.
+
+**Nature : `<banc d'essai | simulation>`**. Ce protocole ne décrit pas une
+mesure sur un bâtiment réel.
+
+## Énoncé visé
+
+| Champ | Contenu |
+|---|---|
+| Énoncé FR | `<ce que le record affirmera, sans valeur>` |
+| Énoncé EN | `<the same sentence in English, without a value>` |
+| Grandeur mesurée | `<grandeur>` |
+| Unité | `<unité>` |
+| Définition exacte du score | `<formule ou règle de calcul>` |
+
+## Données
+
+| Champ | Contenu |
+|---|---|
+| Jeu de données | `<nom et source publique>` |
+| Version du jeu de données | `<version ou empreinte>` |
+| Licence du jeu de données | `<licence>` |
+| Vérité terrain | `<origine, et comment elle a été établie>` |
+| Découpage | `<parties utilisées, parties écartées et pourquoi>` |
+
+## Exécution
+
+| Champ | Contenu |
+|---|---|
+| Matériel | `<matériel ou banc d'essai>` |
+| Graine | `<graine, ou règle de choix des graines>` |
+| Empreinte du commit du dépôt produit | `<empreinte, fixée avant la mesure>` |
+| Commande | `<commande exacte>` |
+| Nombre de répétitions | `<règle>` |
+
+## Kit de recalcul
+
+| Élément | Contenu |
+|---|---|
+| Sorties de KARA conservées | `<format et emplacement>` |
+| Vérité terrain fournie | `<format et emplacement>` |
+| Script de score | `<nom du script>` |
+
+## Limites connues à l'avance
+
+- `<ce que ce protocole ne permettra pas de dire>`
+- `<écart attendu entre ce banc ou cette simulation et un bâtiment réel>`
+
+## Reprise par l'assurance qualité
+
+| Champ | Contenu |
+|---|---|
+| Ce que l'assurance qualité refait | `<étapes>` |
+| Tolérance acceptée entre les deux mesures | `<règle>` |
+| Critère de rejet | `<règle>` |
+
+## Historique
+
+- `<AAAA-MM-JJ>` : rédaction du protocole.

@@ -1,0 +1,111 @@
+# LTS Lab Records
+
+[Français](#français) · [English](#english)
+
+## Français
+
+### Ce que sont ces records
+
+Ce dépôt publie les **records de laboratoire** de LTS : des mesures faites sur
+un **banc d'essai** ou en **simulation**, avec tout ce qu'il faut pour qu'un
+tiers refasse le calcul lui-même.
+
+Chaque record porte :
+
+- un énoncé, une valeur et son unité ;
+- le protocole suivi ;
+- le jeu de données utilisé, avec sa version et sa licence ;
+- le matériel, la graine aléatoire et la date de la mesure ;
+- la commande qui reproduit le chiffre ;
+- l'empreinte du commit du logiciel mesuré ;
+- les limites de la mesure ;
+- la mention « banc d'essai » ou « simulation » ;
+- un kit de recalcul : les sorties de KARA, la vérité terrain et le script de
+  score.
+
+Le fichier [`REGISTRE.md`](REGISTRE.md) liste les records (`LR-AAAA-NN`) et les
+jalons vérifiés (`J-AAAA-NN`), une ligne chacun. Chaque ligne renvoie au
+dossier complet du record.
+
+### Ce qu'ils ne sont pas
+
+- **Jamais un résultat sur un bâtiment réel.** Un record décrit ce qui a été
+  mesuré sur un banc d'essai ou en simulation, dans les conditions écrites
+  dans son dossier, et rien d'autre.
+- Pas une promesse de performance chez un client.
+- Pas un chiffre annoncé avant d'avoir été mesuré : tant qu'une mesure n'existe
+  pas, le registre reste vide à son sujet.
+- Pas un chiffre publié sur parole : un record ne devient « publiable » qu'après
+  qu'une équipe d'assurance qualité indépendante l'a refait de son côté et a
+  signé dans son dossier.
+
+### Statuts
+
+| Statut | Sens |
+|---|---|
+| mesuré | La mesure a été faite et son dossier est complet. |
+| vérifié | L'équipe d'assurance qualité a refait la mesure et obtenu le même résultat. |
+| publiable | L'équipe d'assurance qualité a signé dans le dossier ; le record peut être cité. |
+| retiré | Le record n'est plus valable ; la raison est écrite dans son dossier. |
+
+### Organisation du dépôt
+
+```
+REGISTRE.md                     le registre, une ligne par record ou jalon
+gabarits/record/                gabarit d'un dossier de record
+gabarits/protocole.md           gabarit d'un protocole de mesure
+outils/verifie_public.py        contrôle avant toute publication
+```
+
+### Licence
+
+Apache 2.0, voir [`LICENSE`](LICENSE).
+
+## English
+
+### What these records are
+
+This repository publishes LTS **lab records**: measurements taken on a
+**test bench** or in **simulation**, with everything a third party needs to
+recompute the figure on their own.
+
+Each record states:
+
+- a claim, a value and its unit;
+- the protocol followed;
+- the dataset used, with its version and licence;
+- the hardware, the random seed and the date of measurement;
+- the command that reproduces the figure;
+- the commit hash of the measured software;
+- the limits of the measurement;
+- the label "test bench" or "simulation";
+- a recomputation kit: KARA outputs, ground truth and the scoring script.
+
+[`REGISTRE.md`](REGISTRE.md) lists records (`LR-YYYY-NN`) and verified
+milestones (`J-YYYY-NN`), one line each. Every line links to the full record
+folder.
+
+### What they are not
+
+- **Never a result on a real building.** A record describes what was measured
+  on a test bench or in simulation, under the conditions written in its
+  folder, and nothing more.
+- Not a performance promise for any customer.
+- Not a figure announced before it was measured: until a measurement exists,
+  the register says nothing about it.
+- Not a figure published on trust: a record becomes "publishable" only after
+  an independent quality assurance team has redone it on its side and signed
+  in its folder.
+
+### Statuses
+
+| Status (FR) | Meaning |
+|---|---|
+| mesuré | Measured; the record folder is complete. |
+| vérifié | Quality assurance redid the measurement and got the same result. |
+| publiable | Quality assurance signed in the folder; the record may be cited. |
+| retiré | Withdrawn; the reason is written in its folder. |
+
+### Licence
+
+Apache 2.0, see [`LICENSE`](LICENSE).
