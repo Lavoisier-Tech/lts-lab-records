@@ -6,7 +6,7 @@ Usage :
 Sans chemin, lit tous les fichiers suivis par git (ou, hors git, tous les fichiers du dossier).
 
 Règles intégrées, sans aucun nom propre :
-    - adresse électronique (sauf l'adresse « noreply » de la forge) ;
+    - adresse électronique ;
     - montant (chiffre accolé à un symbole ou à un nom de monnaie) ;
     - secret (bloc de clé privée, préfixes de jetons connus, affectation d'un mot de passe ou d'une clé) ;
     - tiret long (U+2014) ;
@@ -16,6 +16,8 @@ Règles par liste noire : noms de fournisseurs et d'hébergeurs, noms d'IA autre
 La liste ne vit PAS dans le dépôt (la publier reviendrait à publier les noms). Par défaut elle est lue dans
 `.git/info/liste-noire.txt` du clone, ou dans le fichier donné par --liste. Format : une entrée par ligne,
 sections `[fournisseur]`, `[ia]`, `[mot]`, commentaires après `#`.
+La section `[auteur_admis]` donne les adresses admises, telles quelles, dans les seuls champs auteur et
+committer des commits (--historique). Partout ailleurs, dans un message ou un fichier, elles restent refusées.
 Sans liste noire, le contrôle est incomplet : il sort 2 et ne déclare rien propre.
 
 --historique lit en plus les messages, auteurs et adresses de tous les commits de HEAD.
@@ -31,10 +33,7 @@ import sys
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 REGLES = {
-    # Seule exception : l'adresse « noreply » de la forge, qui ne reçoit aucun courrier.
-    "adresse électronique": re.compile(
-        r"[A-Za-z0-9._%+-]+[@\uFF20](?!users\.noreply\.github\.com(?![\w.-]))[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+"
-    ),
+    "adresse électronique": re.compile(r"[A-Za-z0-9._%+-]+[@\uFF20][A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+"),
     "montant": re.compile(
         r"\d[\d\s.,]*\s?(?:[€£¥]|\bk€|\bM€|\b(?:EUR|USD|GBP|CHF|euros?|dollars?|centimes?)\b)"
         r"|[€£¥$]\s?\d",
@@ -72,6 +71,7 @@ def chemin_liste_par_defaut():
 
 def lire_liste(chemin):
     regles = {}
+    admis = set()
     section = "mot"
     with open(chemin, encoding="utf-8") as f:
         for ligne in f:
@@ -82,9 +82,13 @@ def lire_liste(chemin):
             if m:
                 section = m.group(1)
                 continue
+            if section == "auteur_admis":
+                admis.add(ligne)
+                continue
             nom = {"fournisseur": "nom de fournisseur", "ia": "nom d'IA autre que KARA"}.get(section, "mot interdit")
             regles.setdefault(nom, []).append(re.escape(ligne))
-    return {nom: re.compile(r"(?<![\w])(?:" + "|".join(motifs) + r")(?![\w])", re.I) for nom, motifs in regles.items()}
+    regles = {nom: re.compile(r"(?<![\w])(?:" + "|".join(motifs) + r")(?![\w])", re.I) for nom, motifs in regles.items()}
+    return regles, admis
 
 
 def fichiers_a_lire(chemins):
@@ -128,7 +132,8 @@ def main():
         print("CONTRÔLE IMPOSSIBLE : liste noire absente (voir l'aide). Rien n'est déclaré propre.")
         return 2
     regles = dict(REGLES)
-    regles.update(lire_liste(chemin_liste))
+    noires, admis = lire_liste(chemin_liste)
+    regles.update(noires)
 
     trouvailles = []
     n = 0
@@ -149,14 +154,22 @@ def main():
         examiner(rel, texte, regles, trouvailles)
 
     if a.historique:
-        code, sortie = git("log", "--format=%H%n%an <%ae>%n%cn <%ce>%n%B%x00")
+        code, sortie = git("log", "--format=%H%x1f%an%x1f%ae%x1f%cn%x1f%ce%x1f%B%x00")
         if code != 0:
             print("CONTRÔLE IMPOSSIBLE : historique git illisible.")
             return 2
         for bloc in sortie.split("\0"):
             bloc = bloc.strip()
-            if bloc:
-                examiner("commit " + bloc[:9], bloc.split("\n", 1)[1], regles, trouvailles)
+            if not bloc:
+                continue
+            sha, auteur, adr_auteur, committer, adr_committer, message = bloc.split("\x1f", 5)
+            ici = "commit " + sha[:9]
+            examiner(ici + " (auteur)", auteur, regles, trouvailles)
+            examiner(ici + " (committer)", committer, regles, trouvailles)
+            for champ, adresse in (("adresse auteur", adr_auteur), ("adresse committer", adr_committer)):
+                if adresse not in admis:
+                    examiner(f"{ici} ({champ})", adresse, regles, trouvailles)
+            examiner(ici, message, regles, trouvailles)
 
     print(f"{n} fichier(s) lu(s), liste noire chargée ({sum(1 for _ in regles) - len(REGLES)} catégorie(s))"
           + (", historique lu" if a.historique else ""))
