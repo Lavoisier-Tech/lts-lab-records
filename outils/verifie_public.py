@@ -16,11 +16,14 @@ Règles par liste noire : noms de fournisseurs et d'hébergeurs, noms d'IA autre
 La liste ne vit PAS dans le dépôt (la publier reviendrait à publier les noms). Par défaut elle est lue dans
 `.git/info/liste-noire.txt` du clone, ou dans le fichier donné par --liste. Format : une entrée par ligne,
 sections `[fournisseur]`, `[ia]`, `[mot]`, commentaires après `#`.
+La section `[chemin]` donne des préfixes de chemins internes, refusés où qu'ils commencent.
+La section `[exception]` donne des textes exacts admis tels quels, retirés de la ligne avant tout contrôle.
 La section `[auteur_admis]` donne les adresses admises, telles quelles, dans les seuls champs auteur et
 committer des commits (--historique). Partout ailleurs, dans un message ou un fichier, elles restent refusées.
 Sans liste noire, le contrôle est incomplet : il sort 2 et ne déclare rien propre.
 
---historique lit en plus les messages, auteurs et adresses de tous les commits de HEAD.
+--historique lit en plus les messages, auteurs et adresses de tous les commits de HEAD, et le contenu de
+chaque fichier atteignable depuis HEAD, y compris dans les commits antérieurs.
 
 Sortie : 0 propre, 1 trouvailles, 2 contrôle impossible.
 """
@@ -54,6 +57,7 @@ REGLES = {
 }
 
 IGNORES = {".git"}
+EXCEPTIONS = []
 
 
 def git(*a):
@@ -72,6 +76,7 @@ def chemin_liste_par_defaut():
 def lire_liste(chemin):
     regles = {}
     admis = set()
+    chemins = []
     section = "mot"
     with open(chemin, encoding="utf-8") as f:
         for ligne in f:
@@ -85,9 +90,17 @@ def lire_liste(chemin):
             if section == "auteur_admis":
                 admis.add(ligne)
                 continue
+            if section == "exception":
+                EXCEPTIONS.append(ligne)
+                continue
+            if section == "chemin":
+                chemins.append(re.escape(ligne))
+                continue
             nom = {"fournisseur": "nom de fournisseur", "ia": "nom d'IA autre que KARA"}.get(section, "mot interdit")
             regles.setdefault(nom, []).append(re.escape(ligne))
     regles = {nom: re.compile(r"(?<![\w])(?:" + "|".join(motifs) + r")(?![\w])", re.I) for nom, motifs in regles.items()}
+    if chemins:
+        regles["chemin interne"] = re.compile(r"(?<![\w])(?:" + "|".join(chemins) + ")", re.I)
     return regles, admis
 
 
@@ -113,6 +126,8 @@ def fichiers_a_lire(chemins):
 
 def examiner(etiquette, texte, regles, trouvailles):
     for num, ligne in enumerate(texte.splitlines(), 1):
+        for exception in EXCEPTIONS:
+            ligne = ligne.replace(exception, "")
         for nom, motif in regles.items():
             m = motif.search(ligne)
             if m:
@@ -170,6 +185,23 @@ def main():
                 if adresse not in admis:
                     examiner(f"{ici} ({champ})", adresse, regles, trouvailles)
             examiner(ici, message, regles, trouvailles)
+        code, sortie = git("rev-list", "--objects", "HEAD")
+        vus = set()
+        for ligne in sortie.splitlines():
+            sha, _, rel = ligne.partition(" ")
+            if not rel or sha in vus:
+                continue
+            vus.add(sha)
+            code, genre = git("cat-file", "-t", sha)
+            if genre.strip() != "blob":
+                continue
+            brut = subprocess.run(["git", "-C", RACINE, "cat-file", "blob", sha], capture_output=True).stdout
+            try:
+                texte = brut.decode("utf-8")
+            except UnicodeDecodeError:
+                trouvailles.append(("fichier binaire", f"objet {sha[:9]} {rel}", "dans l'historique"))
+                continue
+            examiner(f"objet {sha[:9]} {rel}", texte, regles, trouvailles)
 
     print(f"{n} fichier(s) lu(s), liste noire chargée ({sum(1 for _ in regles) - len(REGLES)} catégorie(s))"
           + (", historique lu" if a.historique else ""))
