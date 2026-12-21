@@ -185,6 +185,10 @@ def main():
                 if adresse not in admis:
                     examiner(f"{ici} ({champ})", adresse, regles, trouvailles)
             examiner(ici, message, regles, trouvailles)
+        # Chaque chemin que l'historique a jamais porté : rev-list --objects ne garde qu'un chemin par objet.
+        code, sortie = git("-c", "core.quotepath=false", "log", "--format=", "--name-only", "--no-renames", "HEAD")
+        for rel in sorted(set(l for l in sortie.splitlines() if l)):
+            examiner(f"historique {rel} (nom)", rel, regles, trouvailles)
         code, sortie = git("rev-list", "--objects", "HEAD")
         vus = set()
         for ligne in sortie.splitlines():
@@ -203,7 +207,7 @@ def main():
                 continue
             examiner(f"objet {sha[:9]} {rel}", texte, regles, trouvailles)
 
-    print(f"{n} fichier(s) lu(s), liste noire chargée ({sum(1 for _ in regles) - len(REGLES)} catégorie(s))"
+    print(f"{n} fichier(s) lu(s), liste noire chargée ({', '.join(noires) or 'vide'})"
           + (", historique lu" if a.historique else ""))
     if trouvailles:
         for nom, ou, extrait in trouvailles:
