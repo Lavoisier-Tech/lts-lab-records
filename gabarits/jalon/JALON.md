@@ -61,13 +61,14 @@ le logiciel mesuré :
 
 ## Seconde exécution indépendante
 
-Faite par l'assurance qualité, avec un autre auteur que celui du jalon, à
+Faite par l'assurance qualité, ou par la session que désigne le protocole,
+avec un autre auteur que celui du jalon, à
 partir de ce seul dossier. Détail et signature dans `SIGNATURE_QA.md`.
 
 | Champ | Contenu |
 |---|---|
 | Auteur du jalon | `<session ou équipe>` |
-| Auteur de la seconde exécution | `<session d'assurance qualité, distincte de l'auteur du jalon>` |
+| Auteur de la seconde exécution | `<assurance qualité ou session désignée par le protocole, distincte de l'auteur du jalon>` |
 | Date de la seconde exécution | `<AAAA-MM-JJ>` |
 | Critère de réussite retrouvé | `<oui | non>` |
 
@@ -79,7 +80,7 @@ puis repasse par une nouvelle seconde exécution.
 | Statut | Date | Par | Preuve |
 |---|---|---|---|
 | mesuré | `<AAAA-MM-JJ>` | `<auteur du jalon>` | ce dossier |
-| vérifié | `<AAAA-MM-JJ>` | assurance qualité | seconde exécution ci-dessus |
+| vérifié | `<AAAA-MM-JJ>` | seconde exécution indépendante | seconde exécution ci-dessus |
 | publiable | `<AAAA-MM-JJ>` | LTS Lab Records | `SIGNATURE_QA.md` signé |
 
 ## Historique

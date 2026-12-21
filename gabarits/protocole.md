@@ -59,11 +59,13 @@ vérité connue | banc matériel>`**
 
 ## Seconde exécution indépendante
 
-Faite par l'assurance qualité, avec un autre auteur que celui de la mesure.
+Faite par l'assurance qualité, ou par la session que désigne ce protocole, avec
+un autre auteur que celui de la mesure.
 
 | Champ | Contenu |
 |---|---|
-| Ce que l'assurance qualité refait | `<étapes>` |
+| Qui fait la seconde exécution | `<assurance qualité, ou session désignée>` |
+| Ce que la seconde exécution refait | `<étapes>` |
 | Tolérance acceptée entre les deux mesures | `<règle>` |
 | Critère de rejet | `<règle>` |
 

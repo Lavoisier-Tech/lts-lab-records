@@ -59,13 +59,14 @@ mesuré :
 
 ## Seconde exécution indépendante
 
-Faite par l'assurance qualité, avec un autre auteur que celui de la mesure,
+Faite par l'assurance qualité, ou par la session que désigne le protocole,
+avec un autre auteur que celui de la mesure,
 à partir de ce seul dossier. Détail et signature dans `SIGNATURE_QA.md`.
 
 | Champ | Contenu |
 |---|---|
 | Auteur de la mesure | `<session ou équipe>` |
-| Auteur de la seconde exécution | `<session d'assurance qualité, distincte de l'auteur de la mesure>` |
+| Auteur de la seconde exécution | `<assurance qualité ou session désignée par le protocole, distincte de l'auteur de la mesure>` |
 | Date de la seconde exécution | `<AAAA-MM-JJ>` |
 | Valeur retrouvée | `<valeur>` |
 | Même valeur, dans la tolérance du protocole | `<oui | non>` |
@@ -78,7 +79,7 @@ puis repasse par une nouvelle seconde exécution.
 | Statut | Date | Par | Preuve |
 |---|---|---|---|
 | mesuré | `<AAAA-MM-JJ>` | `<auteur de la mesure>` | ce dossier |
-| vérifié | `<AAAA-MM-JJ>` | assurance qualité | seconde exécution ci-dessus |
+| vérifié | `<AAAA-MM-JJ>` | seconde exécution indépendante | seconde exécution ci-dessus |
 | publiable | `<AAAA-MM-JJ>` | LTS Lab Records | `SIGNATURE_QA.md` signé |
 
 ## Historique

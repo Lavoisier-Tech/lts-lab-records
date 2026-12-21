@@ -14,13 +14,15 @@
 
 ## Seconde exécution et statut « publiable »
 
-L'assurance qualité refait le record de son côté, avec un autre auteur que
-celui de la mesure. Si elle retrouve la même valeur, le statut passe à
-« vérifié ».
+La seconde exécution indépendante est faite par l'assurance qualité, ou par la
+session que désigne le protocole, toujours avec un autre auteur que celui de
+la mesure. Elle refait le record de son côté. Si elle retrouve la même valeur,
+le statut passe à « vérifié ».
 
-**Le statut « publiable » n'est donné qu'après que l'assurance qualité a refait
-le record et signé dans son dossier** (`SIGNATURE_QA.md`). Aucune signature,
-aucun statut « publiable ».
+**Le statut « publiable » n'est donné qu'après que la seconde exécution
+indépendante a refait le record et signé dans son dossier**
+(`SIGNATURE_QA.md`). Aucune signature, aucun statut « publiable ». Un record
+« publiable » part au relevé mensuel avec son kit de recalcul.
 
 ## Record raté
 

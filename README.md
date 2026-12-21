@@ -27,8 +27,9 @@ Chaque record porte :
 - la mention « banc d'essai » ou « simulation » ;
 - un kit de recalcul : les sorties de KARA, la vérité terrain et le script de
   score ;
-- une seconde exécution indépendante, par l'assurance qualité et un autre
-  auteur, qui retrouve la même valeur.
+- une seconde exécution indépendante, qui retrouve la même valeur : faite par
+  l'assurance qualité ou par la session que désigne le protocole, toujours
+  avec un autre auteur que celui de la mesure.
 
 Un **jalon vérifié** suit les mêmes règles sans valeur chiffrée : il atteste
 qu'une chose a été faite et prouvée au banc.
@@ -46,8 +47,8 @@ dossier complet du record.
 - Pas un chiffre annoncé avant d'avoir été mesuré : tant qu'une mesure n'existe
   pas, le registre reste vide à son sujet.
 - Pas un chiffre publié sur parole : un record ne devient « publiable » qu'après
-  qu'une équipe d'assurance qualité indépendante l'a refait de son côté et a
-  signé dans son dossier.
+  que la seconde exécution indépendante l'a refait de son côté et a signé dans
+  son dossier.
 - Pas un échec maquillé : un record raté ne se publie pas, il se corrige.
 
 ### Statuts
@@ -55,8 +56,8 @@ dossier complet du record.
 | Statut | Sens |
 |---|---|
 | mesuré | La mesure a été faite et son dossier est complet. |
-| vérifié | L'assurance qualité a refait la mesure, avec un autre auteur, et retrouvé la même valeur. |
-| publiable | L'assurance qualité a signé dans le dossier ; le record peut être cité. |
+| vérifié | La seconde exécution indépendante, avec un autre auteur, a refait la mesure et retrouvé la même valeur. |
+| publiable | La seconde exécution indépendante a signé dans le dossier ; le record peut être cité et part au relevé mensuel avec son kit. |
 | retiré | Le record n'est plus valable ; la raison est écrite dans son dossier. |
 
 ### Organisation du dépôt
@@ -97,8 +98,9 @@ Each record states:
 - the limits of the measurement;
 - the label "test bench" or "simulation";
 - a recomputation kit: KARA outputs, ground truth and the scoring script;
-- an independent second run, by quality assurance and a different author,
-  that finds the same value.
+- an independent second run that finds the same value: done by quality
+  assurance or by the session the protocol names, always by a different
+  author than the measurement's.
 
 A **verified milestone** follows the same rules without a numeric value: it
 attests that something was done and proven on the bench.
@@ -116,8 +118,8 @@ folder.
 - Not a figure announced before it was measured: until a measurement exists,
   the register says nothing about it.
 - Not a figure published on trust: a record becomes "publishable" only after
-  an independent quality assurance team has redone it on its side and signed
-  in its folder.
+  the independent second run has redone it on its side and signed in its
+  folder.
 - Not a failure dressed up: a failed record is not published, it is fixed.
 
 ### Statuses
@@ -125,8 +127,8 @@ folder.
 | Status (FR) | Meaning |
 |---|---|
 | mesuré | Measured; the record folder is complete. |
-| vérifié | Quality assurance, with a different author, redid the measurement and found the same value. |
-| publiable | Quality assurance signed in the folder; the record may be cited. |
+| vérifié | The independent second run, by a different author, redid the measurement and found the same value. |
+| publiable | The independent second run signed in the folder; the record may be cited and goes to the monthly report with its kit. |
 | retiré | Withdrawn; the reason is written in its folder. |
 
 ### Licence
