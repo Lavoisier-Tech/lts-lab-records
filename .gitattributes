@@ -1,0 +1,3 @@
+# Fins de ligne LF partout, à l'extraction comme au versement : les empreintes SHA-256 publiées
+# (dont celle de la règle de calcul préenregistrée) restent les mêmes sur tous les postes.
+* text=auto eol=lf
